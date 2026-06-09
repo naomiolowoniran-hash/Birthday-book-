@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #ffddff, #3b0066);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Book container */
+.book {
+  width: 80vw;
+  max-width: 900px;
+  height: 70vh;
+  max-height: 600px;
+  perspective: 2000px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Each page */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4b0082, #8a2be2);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  padding: 30px;
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Cover */
+.cover {
+  background: radial-gradient(circle at top, #ffd6ff, #4b0082);
+}
+
+.cover-content {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  border: 3px dashed #ffd700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.title {
+  font-family: "Pacifico", cursive;
+  font-size: 4rem;
+  color: #ffd700;
+  text-shadow: 0 0 10px #ff9af5;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 1.3rem;
+  color: #ffe6ff;
+}
+
+/* Page inner layout */
+.page-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  border: 2px dashed #ffd700;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  gap: 20px;
+}
+
+/* Layout variations */
+.layout-top-text {
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.layout-bottom-text {
+  flex-direction: column-reverse;
+  justify-content: space-between;
+}
+
+.layout-side-text {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.layout-wrap-text {
+  position: relative;
+}
+
+/* Lyrics */
+.lyrics {
+  color: #ffe6ff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.lyrics.wrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px dashed #ffb6ff;
+}
+
+/* Photo frames */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rectangular */
+.photo-frame.rect {
+  width: 55%;
+  height: 55%;
+  border-radius: 15px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Square */
+.photo-frame.square {
+  width: 45%;
+  height: 45%;
+  border-radius: 20px;
+  border: 3px solid #ff9af5;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Polaroid */
+.photo-frame.polaroid {
+  width: 40%;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+}
+
+.photo-frame.polaroid img {
+  border-radius: 5px;
+}
+
+/* Heart shape */
+.photo-frame.heart {
+  width: 40%;
+  height: 40%;
+  clip-path: path("M 50 15 C 35 -5 0 0 0 30 C 0 55 25 75 50 90 C 75 75 100 55 100 30 C 100 0 65 -5 50 15 Z");
+  border: 3px solid #ffb6ff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Decorations */
+.decor {
+  position: absolute;
+}
+
+.decor-earth {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #00aaff);
+  box-shadow: 0 0 15px rgba(0,255,255,0.7);
+  border: 2px solid #00ff99;
+  top: 10px;
+  right: 10px;
+}
+
+.decor-swirl {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px dashed #ff9af5;
+  top: 60%;
+  left: 5%;
+}
+
+.decor-stars {
+  width: 100px;
+  height: 100px;
+  top: 10%;
+  left: 10%;
+  background-image:
+    radial-gradient(circle, #ffd700 2px, transparent 3px),
+    radial-gradient(circle, #ffd700 2px, transparent 3px),
+    radial-gradient(circle, #ffd700 2px, transparent 3px);
+  background-size: 20px 20px;
+  background-position: 0 0, 40px 30px, 80px 10px;
+}
+
+/* Controls */
+.controls {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #ffe6ff;
+}
+
+.controls button {
+  background: #ffd700;
+  color: #4b0082;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+
+.controls button:hover {
+  background: #ff9af5;
+}
